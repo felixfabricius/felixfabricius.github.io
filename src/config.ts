@@ -13,3 +13,12 @@ export const SOCIALS = {
   // Split so the address never appears in the HTML as one string.
   email: { user: 'ffabricius03', domain: 'gmail.com' },
 };
+
+// Other profiles of yours, used to help search engines connect them to this site.
+export const PROFILES = [
+  SOCIALS.linkedin,
+  SOCIALS.x,
+  SOCIALS.github,
+  'https://felixfabricius.substack.com',
+  'https://www.youtube.com/@FelixFabricius',
+];
