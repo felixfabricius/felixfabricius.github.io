@@ -342,6 +342,28 @@ nav a[aria-current='page'] {
   border-color: var(--accent);
   color: var(--accent);
 }
+.links-primary {
+  flex-basis: 100%;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.btn-primary:hover {
+  color: var(--bg);
+  filter: brightness(1.1);
+}
+
+.project-media {
+  margin: 0 0 1rem;
+}
+.project-media img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
 
 .project details {
   border-top: 1px solid var(--border);

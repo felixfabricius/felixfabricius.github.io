@@ -9,6 +9,20 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+
+// Minimal inline Markdown for the summary: escapes HTML, then supports [text](url) and *italics*.
+function inlineMarkdown(text: string): string {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+      const external = /^https?:\/\//.test(href) || /\.pdf(#|$)/.test(href);
+      return `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+    })
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+const primaryLinks = d.links.filter((l) => l.primary);
+const otherLinks = d.links.filter((l) => !l.primary);
 ---
 
 <article class="project" id={entry.id}>
@@ -19,11 +33,26 @@ const d = entry.data;
     </a>
   </h2>
   {d.meta.length > 0 && <p class="meta">{d.meta.join(' · ')}</p>}
-  <p class="summary">{d.summary}</p>
+  {d.summary && <p class="summary" set:html={inlineMarkdown(d.summary)} />}
+  {
+    d.media && (
+      <figure class="project-media">
+        <img src={d.media.src} alt={d.media.alt} width={d.media.width} height={d.media.height} loading="lazy" decoding="async" />
+      </figure>
+    )
+  }
   {
     d.links.length > 0 && (
       <ul class="links">
-        {d.links.map((l) => (
+        {primaryLinks.map((l) => (
+          <li class="links-primary">
+            <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener noreferrer">
+              <Icon name="play-circle-line" size="1.1em" />
+              {l.label}
+            </a>
+          </li>
+        ))}
+        {otherLinks.map((l) => (
           <li>
             <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
               {l.label}
@@ -35,7 +64,7 @@ const d = entry.data;
     )
   }
   <details>
-    <summary>{d.moreLabel ?? 'More: what I did and what I think'}</summary>
+    <summary>{d.moreLabel ?? 'Some thoughts on this'}</summary>
     <div class="prose details-body">
       <Content />
       {d.citation && <CitationBlock bibtex={d.citation} />}

@@ -15,7 +15,7 @@ interface Props {
 const { title, description = SITE.description } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = await getImage({ src: photo, width: 1145, height: 1145, fit: 'cover', position: 'top', format: 'jpg' });
+const ogImage = await getImage({ src: photo, width: 952, height: 952, fit: 'cover', position: 'top', format: 'jpg' });
 const ogImageUrl = new URL(ogImage.src, Astro.site);
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';

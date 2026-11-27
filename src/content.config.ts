@@ -10,9 +10,16 @@ const projects = defineCollection({
     order: z.number(),
     // Short facts shown under the title, joined with " · ".
     meta: z.array(z.string()).default([]),
-    // Always-visible one- or two-sentence summary.
-    summary: z.string(),
-    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // Optional always-visible summary. Supports [links](https://...) and *italics*.
+    summary: z.string().optional(),
+    // Optional image/animation shown in the card (file in public/).
+    media: z
+      .object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() })
+      .optional(),
+    // Buttons. A `primary: true` link is highlighted and gets its own row.
+    links: z
+      .array(z.object({ label: z.string(), href: z.string(), primary: z.boolean().default(false) }))
+      .default([]),
     // Optional BibTeX entry shown inside the expandable section.
     citation: z.string().optional(),
     // Optional custom label for the expand toggle.
