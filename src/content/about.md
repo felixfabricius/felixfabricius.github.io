@@ -6,6 +6,6 @@ I've previously worked on making the rewards we use during reinforcement learnin
 
 I got to spend four years in Oxford studying Economics and Management (BA), and then Statistics (MSc). See [my CV](/cv.pdf) for some more details.
 
-Outside of work, I enjoy dancing (recently Lindy Hop and to electronic music), playing a range of sports (mostly football and basketball), long bike trips (such as from Germany to the UK :D), and getting to know people and places!
+Outside of work, I enjoy dancing (recently Lindy Hop and in general to electronic music), playing a range of sports (mostly football and basketball), long bike trips (such as from Germany to the UK :D), and getting to know people and places!
 
 The best way to reach me is via email: <a class="js-email" data-u="ffabricius03" data-d="gmail.com" href="#">ffabricius03 [at] gmail [dot] com</a>
