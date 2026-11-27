@@ -1,0 +1,44 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import CitationBlock from './CitationBlock.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<article class="project" id={entry.id}>
+  <h2>
+    {d.title}
+    <a class="permalink" href={`#${entry.id}`} aria-label="Link to this project" title="Link to this project">
+      <Icon name="links-line" size="0.8em" />
+    </a>
+  </h2>
+  {d.meta.length > 0 && <p class="meta">{d.meta.join(' · ')}</p>}
+  <p class="summary">{d.summary}</p>
+  {
+    d.links.length > 0 && (
+      <ul class="links">
+        {d.links.map((l) => (
+          <li>
+            <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}
+              <Icon name="arrow-right-up-line" size="0.95em" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <details>
+    <summary>{d.moreLabel ?? 'More: what I did and what I think'}</summary>
+    <div class="prose details-body">
+      <Content />
+      {d.citation && <CitationBlock bibtex={d.citation} />}
+    </div>
+  </details>
+</article>

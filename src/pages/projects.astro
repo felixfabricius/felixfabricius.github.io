@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Research and projects by Felix Fabricius.">
+  <h1 class="page-title">Projects</h1>
+  <div class="projects">
+    {projects.map((entry) => <ProjectCard entry={entry} />)}
+  </div>
+</Base>
+
+<script>
+  // Open (and scroll to) the project named in the URL hash, e.g. /projects/#msc-thesis.
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const card = document.getElementById(id);
+    const details = card?.querySelector('details');
+    if (!card || !details) return;
+    details.open = true;
+    card.scrollIntoView({ block: 'start' });
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
+  // When a project is expanded, put its link in the address bar so it can be copied.
+  document.querySelectorAll<HTMLDetailsElement>('.project details').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      const id = details.closest('.project')?.id;
+      if (details.open && id) history.replaceState(null, '', `#${id}`);
+    });
+  });
+</script>

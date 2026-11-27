@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <Icon name="moon-line" size="1.15em" class="icon-moon" />
+  <Icon name="sun-line" size="1.15em" class="icon-sun" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+  });
+  // Follow the system setting unless the visitor has picked a theme.
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+  });
+</script>

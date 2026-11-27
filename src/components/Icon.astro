@@ -1,0 +1,26 @@
+---
+// Inline SVG icon from the Remix Icon set (https://remixicon.com).
+import ri from '@iconify-json/ri/icons.json';
+
+interface Props {
+  name: keyof typeof ri.icons;
+  size?: number | string;
+  class?: string;
+}
+const { name, size = '1em', class: className } = Astro.props;
+const icon = ri.icons[name];
+if (!icon) throw new Error(`Unknown icon: ${name}`);
+const w = (icon as { width?: number }).width ?? ri.width ?? 24;
+const h = (icon as { height?: number }).height ?? ri.height ?? 24;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${w} ${h}`}
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  set:html={icon.body}
+/>

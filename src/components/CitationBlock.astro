@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  bibtex: string;
+}
+const { bibtex } = Astro.props;
+---
+
+<div class="citation">
+  <div class="citation-head">
+    <span>Cite</span>
+    <button type="button" class="copy-btn" aria-label="Copy BibTeX">
+      <Icon name="file-copy-line" class="icon-copy" />
+      <Icon name="check-line" class="icon-done" />
+      <span class="copy-label">Copy BibTeX</span>
+    </button>
+  </div>
+  <pre><code>{bibtex.trim()}</code></pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.citation .copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.citation')?.querySelector('code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.classList.add('done');
+        btn.querySelector('.copy-label')!.textContent = 'Copied';
+        setTimeout(() => {
+          btn.classList.remove('done');
+          btn.querySelector('.copy-label')!.textContent = 'Copy BibTeX';
+        }, 2000);
+      } catch {
+        /* clipboard unavailable: the text can still be selected manually */
+      }
+    });
+  });
+</script>

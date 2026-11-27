@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { SITE, SOCIALS } from '../config';
+const { user, domain } = SOCIALS.email;
+---
+
+<ul class="socials">
+  <li>
+    <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <Icon name="linkedin-box-fill" size="1.35em" />
+    </a>
+  </li>
+  <li>
+    <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+      <Icon name="twitter-x-line" size="1.35em" />
+    </a>
+  </li>
+  <li>
+    <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <Icon name="github-fill" size="1.35em" />
+    </a>
+  </li>
+  <li>
+    <a class="js-email" data-u={user} data-d={domain} href="#" aria-label="Email" title="Email">
+      <Icon name="mail-line" size="1.35em" />
+    </a>
+  </li>
+  <li>
+    <a class="pill" href={SITE.cv} target="_blank" rel="noopener" title="CV (PDF)">
+      <Icon name="file-text-line" size="1.1em" />
+      <span>CV</span>
+    </a>
+  </li>
+</ul>
+<noscript>
+  <p class="email-fallback">Email: {user} [at] {domain.replace('.', ' [dot] ')}</p>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.js-email').forEach((a) => {
+    a.href = `mailto:${a.dataset.u}@${a.dataset.d}`;
+  });
+</script>
