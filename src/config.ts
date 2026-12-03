@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Felix Fabricius',
   description:
-    'Felix Fabricius: working on AI safety. Joining MATS in London in January 2027. MSc Statistical Science, University of Oxford.',
+    'Felix Fabricius: working on technical AI safety from January 2027. MSc Statistical Science, University of Oxford.',
   cv: '/cv.pdf',
 };
 

@@ -1,6 +1,6 @@
 # Hey, I'm Felix
 
-In January I'm going to join the next [MATS](https://www.matsprogram.org/) cohort in London. AI systems are getting much better at lots of things very quickly, and I'm worried we might lose control of the systems we build. It seems to me that current reinforcement learning approaches result in models that are quite badly misaligned. Under the mentorship of Niels Warncke I hope to make some progress on this problem.
+I'm going to start working on technical AI safety from January onwards. AI systems are getting much better at lots of things very quickly, and I'm worried we might lose control of the systems we build. It seems to me that current reinforcement learning approaches result in models that are not robustly aligned.
 
 I've previously worked on making the rewards we use during reinforcement learning more reliable, and explored ways to better get models to act in accordance with a constitution. See [Projects](/projects/).
 
